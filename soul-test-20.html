@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>测测你的灵魂对应哪位中国历史人物</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e5;color:#193f3c;--red:#aa3929;--gold:#a77c42;font:16px/1.6 "Noto Sans CJK SC","PingFang SC",sans-serif}
+h1,h2,.brand,.serif,.primary,.stamp{font-family:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif}
+#view{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 5vw;position:absolute;width:100%;z-index:1}
+.brand{display:flex;gap:11px;align-items:center;font-size:19px;letter-spacing:3px;font-weight:bold}
+.stamp{background:var(--red);color:#fff6da;display:inline-grid;place-items:center;font-size:12px;width:29px;height:32px;letter-spacing:0;line-height:1.05;border-radius:4px;box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3px #f7e1bf;transform:rotate(-3deg)}
+button{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.quiet{font-size:14px;color:#46605b;padding:8px 4px}
+.quiet:hover{color:var(--red)}
+main{display:grid;place-items:center;min-height:100svh;padding:88px 16px 46px}
+section{text-align:center;width:min(100%,650px);animation:enter .42s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}}
+.home{padding-bottom:16svh;width:100%}
+.kicker{font-size:14px;letter-spacing:5px;color:var(--red);display:flex;justify-content:center;align-items:center;gap:14px}
+.kicker:before,.kicker:after{content:"";width:52px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.kicker:after{transform:rotate(180deg)}
+h1{font-size:clamp(35px,min(6.3vw,8.4vh),82px);line-height:1.39;letter-spacing:.07em;margin:2.6vh 0 2vh;font-weight:900}
+h1 small{display:block;font-size:.68em;letter-spacing:.18em}
+h1 em{font-style:normal;color:var(--red)}
+.desc{color:#4d655c;letter-spacing:2px;font-size:clamp(14px,1.5vw,17px);margin:0 0 4vh}
+.primary{background:#164840;color:#fff6de;padding:15px 40px;border:1px solid #113c36;outline:1px solid #c9ad71;outline-offset:-5px;letter-spacing:4px;font-size:19px;box-shadow:0 6px 16px #163d3420;transition:.22s;border-radius:5px}
+.primary:hover{background:#226258;transform:translateY(-2px)}
+.meta{margin-top:17px;font-size:13px;letter-spacing:2px;color:#405950}
+.box,dialog{background:#fcf9effa;border:1px solid #c7b492;outline:1px solid #cfb88980;outline-offset:-7px;border-radius:6px;padding:clamp(25px,4vw,48px);box-shadow:0 18px 60px #193f3c1f;color:inherit}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.num{color:var(--red);font: bold 24px Georgia}
+.track{height:4px;background:#e6dfcf;margin:13px 0 28px}
+#bar{background:var(--red);height:100%;transition:width .35s}
+h2{text-wrap:balance;font-size:clamp(21px,3vw,27px);line-height:1.55;margin:0 0 24px}
+#quiz{text-align:left;animation:enter .3s both}
+.option{display:flex;gap:15px;align-items:center;width:100%;text-align:left;background:#fffdf6;border:1px solid #d6ccba;border-radius:6px;margin:12px 0;padding:14px;transition:.18s}
+.option b{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;border:1px solid #c6b28c;font:16px Georgia;color:#866432;flex-shrink:0}
+.option.on{border-color:#1b5248;background:#e1ebe2}
+.option.on b{background:#1b5248;color:white;border-color:transparent}
+@media(hover:hover){.option:hover{border-color:#417565;background:#edf2e9}}
+button:disabled{opacity:.38;cursor:default}
+.hint{font-size:13px;color:#68736a}
+dialog{width:min(90%,450px);line-height:1.9}
+dialog::backdrop{background:#0b272688}
+#poster{display:block;width:100%;border-radius:5px;box-shadow:0 10px 40px #14342f26}
+.result{max-width:465px}
+.actions{margin-top:20px;display:flex;gap:12px;justify-content:center}
+.actions button{font-size:16px;padding:13px 20px;letter-spacing:2px}
+.light{background:#faf6e9;border:1px solid #92805e;border-radius:4px}
+@media(max-width:600px){header{padding:15px 20px}.brand{font-size:16px}.home{padding-bottom:23svh}h1{font-size:10.2vw;letter-spacing:.02em}h1 small{font-size:.68em}.desc,.meta{letter-spacing:1px}.option{font-size:15px;padding:12px 10px;gap:10px}main{padding:72px 12px 30px}.kicker{font-size:13px}.box{padding:26px 20px}.primary{padding:14px 34px}.result{padding:0 3px}}
+@media(max-height:590px){.home{padding-bottom:0}h1{font-size:min(9vw,43px)}.desc,.meta{background:#f7f2e5d9;width:fit-content;margin:12px auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<canvas id="view" aria-hidden="true"></canvas>
+<header><div class="brand"><span class="stamp">千<br>秋</span>千秋有我</div><button class="quiet" id="about">测试说明　ⓘ</button></header>
+<main aria-live="polite"></main>
+<dialog><h2>测试说明</h2>请按平时的真实反应选择，每题只选一项。点击选项自动前进，可返回上一题修改。<p>20 道题从规划、社交、探索、主导和表达五个角度，从 20 位历史人物中选出与你最相近的一位。若各项完全均衡，结果仅作趣味推荐。</p><p>人物形象与专属文案均为创意演绎，不是史实评定或心理诊断。答案仅在本页处理，刷新即清空。</p><form method="dialog"><button class="primary">知道了</button></form></dialog>
+<script>
+// 每五题依次测量规划、社交、探索、主导、表达。各行选项按 -3、-1、1、3 排列，展示时打乱。
+const questions = `难得有一整天假期，醒来第一件事是？|看心情，翻个身再说|挑个想去的方向|先定好午饭和晚上的去处|照昨晚列好的清单出发
+到了一个全是陌生人的婚礼现场，你会？|找个角落安静看仪式|和同桌的人点头打个招呼|问邻座怎么认识新人的|主动把一桌人聊成朋友
+常去的小店出了限定口味，你打算点什么？|照旧，我就是为那一口来的|点老样子，尝一口朋友的|点限定，配熟悉的小食|全点新品，踩雷也有趣
+朋友们讨论周末去哪儿，群里安静了十分钟。你会？|等大家定好再加入|发个自己有空的时间|列两家店请大家投票|提议时间地点，顺手问谁要拼车
+路上遇见特别漂亮的晚霞，你会？|站着看，等颜色慢慢淡掉|拍一张放进私人相册|发给那个会懂的人|立刻喊身边的人一起看
+有一个月时间准备作品，你最自然的节奏是？|灵感来了就一口气做完|先随手试试，后面再集中做|分成几个阶段逐步完成|倒排日程，专门留出修改时间
+忙了一周，哪种夜晚最能让你恢复精力？|独自在家泡澡听歌|和最亲的人散个步|约三五好友吃夜宵|去热闹的现场跟大家合唱
+书店送你一本书，你会挑哪种？|一直想收藏的旧爱|喜欢的作者刚出的新书|朋友推荐的陌生作家|光看书名就猜不出内容的书
+朋友纠结要不要换工作，请你出主意。你会？|先听完，让对方自己想清楚|问问对方更在意什么|一起列个比较清单|给出明确建议，帮忙拆下一步
+期待很久的计划泡汤了，你通常怎么消化失落？|自己走一走，慢慢想通|写几句只有自己能看到的话|找熟人说说最遗憾的部分|当场把心里的滋味说个痛快
+一顿饭要做四道菜，你会怎么开始？|打开冰箱，边做边想|先做最想吃的那道|看一遍菜谱，备齐材料|算好火候，让四道菜同时上桌
+加入新社群一周后，你通常已经？|默默看完了不少讨论|偶尔点个赞，收藏实用信息|参与了几次感兴趣的话题|主动开了话题，还认识了新朋友
+如果可以免费体验一门课，你会选？|熟练爱好的进阶课|跟现有技能相关的新技巧|收藏很久却没试过的兴趣|随机抽一门，越意外越好
+聚餐时服务员说预订出了问题，你会？|听预订的人安排|私下帮忙查附近的店|上前问还有哪些选择|跟店里谈方案，再协调大家转场
+和亲近的人闹了点别扭，你通常会？|等情绪过去，照常相处|想清楚再发条简短消息|当天找个机会说出感受|趁记忆还清楚，马上摊开聊
+打开一个新游戏，你通常怎样上手？|直接进场，边玩边摸索|跟着提示试两步|先弄懂规则再开始|先看攻略，想好开局策略
+在新城市住一个月，你喜欢怎样的住处？|安静的独立小屋|有自己房间，偶尔和房东聊天|有公共厨房，可以结伴做饭|常办活动、每天都能遇见新人的旅舍
+给自己添一件外套，你会挑？|穿惯了的同款同色|熟悉的版型换个颜色|试试平时很少穿的剪裁|选一件让朋友猜不到是我买的
+朋友要拍一部短片，你想在幕后做什么？|守着耳机，专心剪片|帮忙整理素材和道具|协调演员和拍摄时间|当导演，决定整部片子的风格
+想念一个很久没见的人时，你会？|默默回想以前一起做过的事|翻一翻旧照片，给动态点个赞|发张照片说刚好想起你|直接说想你了，约个时间见面`.split('\n').map(row=>row.split('|'));
+// 人物向量与五条量表同序，均为娱乐化创作
+const people = `诸葛亮|三国·谋士|16,-10,-4,12,-12|周密 沉着 远见|你落下的一子，早已想过三场雨。|你擅长在出发前发现遗漏，别人跟着你做事，常常连意外都有退路。|能把复杂问题讲成人人都知道下一步的安排。|你的锦囊里还放着一份锦囊使用说明。
+张良|西汉·谋士|12,-12,10,-5,-14|洞察 灵活 知止|轻轻一句，便让满盘棋有了活路。|你爱先听完各方的打算，再从大家默认的前提里找突破口。|能在气氛僵住时，提出一个让双方都有台阶的问题。|群里潜水三天，一开口就结束了争论。
+武则天|武周·帝王|10,2,12,17,-6|果断 独立 开拓|若没有先例，就从你这一页写起。|你乐于拿主意，也愿意为新办法担责任。规则有空白，你就试着填上它。|能在机会尚未被看好时，先看见自己的位置。|抽到一张空白签，你提笔给自己写了上上签。
+李世民|唐·帝王|9,13,2,16,5|自信 善听 统筹|你一开口，许多人的路便交汇了。|你喜欢把想法摆到桌面上，听人补充，再把不同意见收成一个方向。|很快就能看出谁和谁搭档最合适。|旅行群里，你连最挑剔的朋友都能安排得很满意。
+苏轼|北宋·文人|-9,13,8,1,12|旷达 热忱 风趣|风雨来时，你顺手温了一壶酒。|你愿意和人分享生活里的滋味，计划乱了，也能从眼前找到新的乐趣。|能用一句恰到好处的玩笑，让失落的人重新加入谈话。|流落荒岛的第三天，你已经写好当地美食指南。
+李清照|宋·词人|7,-9,-4,-8,12|细腻 念旧 真挚|别人记得那天，你记得那天的风。|你珍惜熟悉的细节，遇到真正触动你的事，又想把那一刻说得准确。|能替别人说出那种卡在心里很久的感受。|手机里有十七张看似相同、心境各异的落日。
+李白|唐·诗人|-16,6,16,-5,14|浪漫 自由 尽兴|月亮还没升起，你已经订好了船。|你容易被新鲜事物点燃，心里有了向往，就想趁热去看一眼。|敢把别人随口一说的愿望变成真实经历。|出门买杯咖啡，回来多了一张去远方的票。
+王维|唐·诗人|6,-16,6,-10,-5|清静 敏锐 留白|人间太响，你听得见松针落地。|你喜欢给自己留些空白，独处时反而更容易发现新鲜的东西。|能从光线、声音和距离里找到让人舒服的平衡。|你的相册空无一人，朋友却都想搬进去住。
+朱家|西汉·侠客|-4,9,-6,-9,-12|仗义 低调 随和|你把伞留给别人，没留下姓名。|你在意人与人之间的照应，愿意靠近人群，也乐意把聚光灯留给别人。|能注意到谁正需要帮忙，又能护住对方的体面。|朋友找了半天的神秘好心人，正在群里装没看见。
+霍去病|西汉·将领|-12,-5,13,15,-5|敏捷 胆识 专注|别人还在等风，你已越过山口。|面对变化，你喜欢边行动边找路。只要方向清楚，就敢接过决定权。|在信息有限时，能迅速挑出值得先试的一步。|导航还在重新规划，你已经到达目的地。
+戚继光|明·将领|16,4,-13,11,-4|务实 自律 可靠|你把每个平凡的日子，练成了底气。|你信任经过检验的方法，愿意带着大家把一件事反复做扎实。|能把偶尔的成功变成下次也能做到的习惯。|桌游玩到第三局，你已经写好了队友配合手册。
+陶渊明|东晋·隐士|-9,-14,-13,-12,-6|自在 知足 质朴|篱笆以内，自有你的辽阔天地。|你偏爱熟悉而松弛的节奏，能在平常的小事里安顿好自己。|知道哪些热闹可以错过，给真正喜欢的事腾出时间。|别人许愿环游世界，你许愿阳台的番茄明天就红。
+徐霞客|明·旅行家|8,-11,18,-4,5|好奇 坚韧 求真|地图尽头，才是你想去的地方。|你愿意为好奇心做足准备，再亲自出发验证那些听来的故事。|一旦有了想弄懂的问题，你能耐住漫长的摸索。|两天一夜的攻略里，藏着七条当地人才知道的小路。
+白居易|唐·诗人|5,10,-11,-6,11|亲和 坦率 温暖|你把寻常烟火，写成人人懂的诗。|你喜欢熟悉的生活，也愿意把心里的话讲给身边的人听。|能把绕来绕去的道理，换成一句让人听懂的家常话。|家庭群里，只有你发的长消息大家真的会读完。
+班昭|东汉·史家|14,-7,-9,-9,-8|严谨 耐心 博学|你拾起的碎片，拼成了时间的全貌。|你习惯先弄清来龙去脉，再安静地补齐细节。别人容易漏掉的线索，常常被你留住。|能把一团乱的资料理成一条清楚的故事线。|十年前的合照，你连拍照那天吃了什么都查得到。
+上官婉儿|唐·文人|12,10,8,-6,5|机敏 通透 善言|一句话到你笔下，就有了恰好的分寸。|你享受观点碰撞，愿意听不同的声音，再把各自的好点子串起来。|能听懂话外之音，把难开口的话说得漂亮。|朋友发消息前，习惯先把草稿拿给你过目。
+蔡文姬|东汉末·才女|-5,-13,3,-6,15|敏感 柔韧 深情|有些路走远了，心里还留着回声。|你享受独处，也需要一个出口安放感受。音乐和文字常能替你说出心事。|你记得情绪的细节，知道朋友难过时最想听哪句话。|你的歌单按心情分得比天气预报还细。
+秦良玉|明·将领|7,-8,-7,16,9|坚毅 爽直 担当|风一起，你就成了大家认路的方向。|你看重稳妥的做法，遇到难题又愿意率先表态，带大家把事情办完。|能在众人犹豫时稳住节奏，把责任说清楚。|大家一听你说“我来”，群里就齐刷刷冒出一排安心表情。
+薛涛|唐·诗人|-6,12,11,-8,5|灵动 雅趣 巧思|寻常日子经你的手，也有了落款。|你喜欢在人与人的交流里发现新意，也愿意给朋友的点子添上一笔。|善于把随口提过的小偏好，变成刚刚好的惊喜。|朋友拆开礼物，先问你包装纸还有没有。
+秋瑾|近代·诗人|-6,3,12,13,16|热烈 勇敢 率真|心里有风雷，落笔就有声。|遇到在意的事，你愿意直接说出想法，也敢带头试一条没人走过的路。|你先说出的那句话，常给了旁人开口的勇气。|群里有人说“要是能办就好了”，你已经发出了报名表。`.split('\n').map(s=>{
+ const [name,role,v,tags,line,why,gift,egg]=s.split('|');
+ return {name,role,v:v.split(',').map(Number),tags,line,why,gift,egg};
+});
+const axes=[['随性','规划'],['独处','社交'],['守常','探索'],['配合','主导'],['内敛','表达']];
+function measure(a){
+ const scores=axes.map(()=>0);
+ a.forEach((v,i)=>scores[i%5]+=2*v-3);
+ return scores;
+}
+function match(a){
+ const s=measure(a);
+ // 比较方向；平分时比较原始距离，再按答案的稳定散列打破平局
+ const seed=a.reduce((h,x)=>(Math.imul(h,31)+x)>>>0,17);
+ const rank=people.map((p,i)=>({p,fit:p.v.reduce((n,v,j)=>n+v*s[j],0)/Math.hypot(...p.v),dist:p.v.reduce((n,v,j)=>n+(v-s[j])**2,0),key:(i+seed)%people.length}));
+ rank.sort((a,b)=>b.fit-a.fit||a.dist-b.dist||a.key-b.key);
+ return {s,p:rank[0].p};
+}
+// 可复现的水墨山景，按屏幕比例重绘
+function paint(canvas,w,h,card=false){
+ canvas.width=w;canvas.height=h;
+ const c=canvas.getContext('2d');
+ let seed=928;
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ const path=(points,fill,stroke,size=1)=>{
+ c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+ if(fill){c.fillStyle=fill;c.fill()}
+ if(stroke){c.strokeStyle=stroke;c.lineWidth=size;c.stroke()}
+ };
+ const unit=Math.min(w,h),base=h*.87;
+ c.fillStyle='#f7f2e5';c.fillRect(0,0,w,h);
+ let glow=c.createLinearGradient(0,h*.45,0,h);
+ glow.addColorStop(0,'#f7f2e5');glow.addColorStop(.71,'#e8e4ce');glow.addColorStop(1,'#acc5ba');
+ c.fillStyle=glow;c.fillRect(0,0,w,h);
+ c.fillStyle='#cc5138';c.beginPath();c.arc(w*(card?.825:w<h?.875:.79),h*(card?.46:w<h?.535:.54),unit*.06,0,7);c.fill();
+ for(let k=0;k<7;k++){
+ const bottom=h*(.79+.036*k);
+ const color=['#c6cbb8','#b0bfb1','#93b0a5','#74988f','#507971','#295750','#123d3b'][k];
+ let wash=c.createLinearGradient(0,bottom-h*.25,0,bottom);
+ wash.addColorStop(0,color);wash.addColorStop(.55,color);wash.addColorStop(1,k<5?'#eeeada':color);
+ for(const side of [0,1]){
+ const pts=[],len=w*(.63-k*.065+rand()*.07);
+ const freq=Array.from({length:10},(_,j)=>[rand()*6,(3+rand()*3)*2**j,.102*.59**j]);
+ for(let x=0;x<=len;x++){
+ let t=x/len,rough=freq.reduce((v,[phase,f,amp])=>v+Math.sin(t*f+phase)*amp,0);
+ let y=bottom-h*(.28+.03*Math.sin(15*t)+rough)*(1-t)**.78*(1-k*.042)*(card?.49:w<h?.48:.85);
+ pts.push([side?w-x:x,y]);
+ }
+ path([...pts,[pts.at(-1)[0],bottom],[side?w:0,bottom]],wash);
+ for(let [x,y] of pts){
+ let d=rand()*(bottom-y);
+ path([[x,y],[x-d*.22,y+d*.4],[x-d*.31,y+d]],null,'rgba(17,56,55,'+rand()*.09+')',rand()*4);
+ if(k>=3&&rand()<.092){
+ let z=unit*(.003+rand()*.018)*(k-1)/4;
+ path([[x-z*.23,y+2],[x,y-z],[x+z*.23,y+2]],color);
+ }
+ }
+ }
+ }
+ for(let i=0;i<360;i++){
+ let x=w*(.27+rand()*.46),y=base+rand()*h*.13;
+ path([[x,y],[x+rand()*unit*.06,y]],null,rand()<.5?'#fff9e480':'#29575028',rand()*unit*.0016);
+ }
+ c.save();c.translate(.50*w,.911*h);c.scale(unit/800,unit/800);
+ const ink='#173d39';
+ path([[-58,-9],[-23,-5],[41,-6],[58,-11],[45,-1],[30,1],[-40,1]],ink);
+ path([[-26,-6],[-22,-18],[-15,-22],[10,-22],[18,-18],[22,-6]],ink);
+ for(let i=-16;i<15;i+=6)path([[i,-20],[i+4,-7]],null,'#e0c99088',1);
+ path([[30,-5],[33,-25],[39,-24],[42,-6]],ink);
+ path([[26,-24],[35,-30],[44,-24]],ink);
+ path([[30,-20],[67,5]],null,ink,1.4);c.restore();
+ for(let [x,y,z] of [[.19,.48,1],[.23,.45,.75],[.26,.47,.54],[.14,.455,.6],[.28,.44,.42]]){
+ let b=unit*.019*z;
+ c.save();c.translate(x*w*(w<h?.62:1),(y+(w<h?.045:0))*h);c.rotate(-.3);c.scale(b,b);c.fillStyle=ink;
+ c.beginPath();c.moveTo(-1,-.52);c.quadraticCurveTo(-.3,-.46,0,0);c.quadraticCurveTo(.35,-.54,1,-.38);c.quadraticCurveTo(.32,-.36,0,.23);c.fill();c.restore();
+ }
+ let img=c.getImageData(0,0,w,h),a=img.data;
+ for(let i=0;i<a.length;i+=4){let n=(rand()-.5)*14;a[i]+=n;a[i+1]+=n;a[i+2]+=n}
+ c.putImageData(img,0,0);
+}
+const $=s=>document.querySelector(s),main=$('main');
+function backdrop(){
+ const scale=Math.min(2,1800/Math.max(innerWidth,innerHeight),devicePixelRatio);
+ paint($('#view'),Math.round(innerWidth*scale),Math.round(innerHeight*scale));
+}
+let timer;
+addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(backdrop,160)});
+backdrop();
+$('#about').onclick=()=>$('dialog').showModal();
+let answers=[],order=[],index=0,busy=false;
+function home(){
+ answers=[];index=0;busy=false;
+ main.innerHTML='<section class="home"><div class="kicker serif">灵魂人物志</div><h1><small>测测你的<em>灵魂</em>对应哪位</small>中国历史人物？</h1><p class="desc serif">穿过千年烟云，遇见另一个自己</p><button class="primary" id="start">开始测试　⟶</button><div class="meta">20 道生活小题　·　约 3 分钟</div></section>';
+ $('#start').onclick=start;
+}
+function start(){
+ order=questions.map(()=>{
+ const a=[0,1,2,3];
+ for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+ });
+ main.innerHTML='<section class="box"><div class="row"><span class="serif">千秋问卷</span><span><span class="num"></span> / '+questions.length+'</span></div><div class="track"><div id="bar"></div></div><div id="slot"></div><div class="row"><button class="quiet" id="prev">← 上一题</button><span class="hint">单选 · 选择后自动继续</span></div></section>';
+ $('#prev').onclick=()=>{if(!busy&&index>0){index--;ask()}};
+ ask();
+}
+function ask(){
+ busy=false;
+ const [q,...opts]=questions[index];
+ $('.num').textContent=String(index+1).padStart(2,'0');
+ $('#bar').style.width=(index+1)*100/questions.length+'%';
+ $('#prev').disabled=!index;
+ $('#slot').innerHTML='<div id="quiz"><h2 tabindex="-1">'+q+'</h2>'+order[index].map((x,i)=>'<button class="option '+(answers[index]===x?'on':'')+'" data-x="'+x+'"><b>'+'ABCD'[i]+'</b>'+opts[x]+'</button>').join('')+'</div>';
+ $('#quiz h2').focus({preventScroll:true});
+ scrollTo(0,0);
+ document.querySelectorAll('.option').forEach(button=>button.onclick=()=>{
+ if(busy)return;
+ busy=true;
+ answers[index]=Number(button.dataset.x);
+ document.querySelectorAll('.option').forEach(el=>el.classList.toggle('on',el===button));
+ setTimeout(()=>{if(++index===questions.length)result();else ask()},245);
+ });
+}
+function result(){
+ const {p,s}=match(answers);
+ main.innerHTML='<section class="result"><canvas id="poster" role="img"></canvas><div class="actions"><button class="primary" id="save">保存结果图</button><button class="light" id="reset">重新测试</button></div><p id="msg" role="status"></p></section>';
+ const cv=$('#poster'),c=cv.getContext('2d');
+ cv.width=1080;cv.height=1440;
+ const landscape=document.createElement('canvas');paint(landscape,1080,560,true);
+ c.fillStyle='#faf5e8';c.fillRect(0,0,1080,1440);c.drawImage(landscape,0,0);
+ const red='#a93725',green='#173e39',gold='#a87c44';
+ const label=[];
+ function write(str,y,size,color=green,x=540,max=920,bold=false,center=true){
+ label.push(str);
+ c.textAlign=center?'center':'left';c.fillStyle=color;
+ c.font=(bold?'bold ':'')+size+'px "Songti SC","Noto Serif CJK SC",SimSun,serif';
+ let line='';
+ for(const ch of str){
+ if(c.measureText(line+ch).width>max&&!('，。！？、'.includes(ch))){c.fillText(line,x,y);line='';y+=size*1.47}
+ line+=ch;
+ }
+ c.fillText(line,x,y);
+ }
+ write('我 的 灵 魂 对 应  ·  '+p.role,102,34,red);
+ write(p.name,255,126,green,540,900,true);
+ write(p.tags.replaceAll(' ','    ·    '),328,37);
+ write('「'+p.line+'」',643,43,red,540,960,true);
+ const strong=s.map((x,i)=>({x,i})).filter(o=>o.x).sort((a,b)=>Math.abs(b.x)-Math.abs(a.x)).slice(0,2);
+ const lead=strong.length?'你的选择偏向'+strong.map(o=>axes[o.i][+(o.x>0)]).join('与')+'。':'五项均衡，送你一位趣味同伴。';
+ [[724,'为何像你',lead+p.why],[973,'隐藏优势',p.gift],[1168,'趣味彩蛋',p.egg]].forEach(([y,t,body])=>{
+ write(t,y,37,red,82,900,true,false);c.fillStyle='#c8b897';c.fillRect(262,y-13,727,2);
+ write(body,y+60,37,green,82,897,false,false);
+ });
+ write('千 秋 有 我    /    灵 魂 人 物 志     ·     仅 供 娱 乐',1370,27,'#6a705d');
+ c.strokeStyle=gold;c.lineWidth=2;c.strokeRect(26,26,1028,1388);
+ cv.setAttribute('aria-label',label.join('。'));
+ $('#reset').onclick=()=>{home();scrollTo(0,0)};
+ $('#save').onclick=()=>{
+ const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='灵魂人物志-'+p.name+'.png';
+ document.body.append(a);a.click();a.remove();
+ $('#msg').innerHTML='<span style="background:#faf5e8;padding:6px">若未下载，可截图或<a target="_blank" style="color:#963727">打开图片</a>长按保存</span>';
+ $('#msg a').href=URL.createObjectURL(dataBlob(cv));
+ };
+ scrollTo(0,0);
+}
+function dataBlob(canvas){
+ const raw=atob(canvas.toDataURL().split(',')[1]);
+ return new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:'image/png'});
+}
+home();
+</script></html>
